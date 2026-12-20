@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141718"><meta name="description" content="Кого отменяем? Шуточная гонка шариков с ловушками. Впиши имена и запусти хаос.">
+<title>Кого отменяем? · Гонка шариков</title><link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=2"><script src="physics.js?v=2" defer></script><script src="game.js?v=2" defer></script>
+</head>
+<body>
+<header class="top wrap"><a href="./" class="brand"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#d2fb74"/><circle cx="16" cy="16" r="8" fill="#171c12"/><path d="M12 16l3 3 6-7" stroke="#d2fb74" fill="none" stroke-width="2"/></svg> БЮРО ОТМЕНЫ</a><button type="button" class="sound" id="sound" aria-pressed="false" aria-label="Включить звук">♩ <span>Звук выкл.</span></button></header>
+<main class="wrap layout">
+<section class="setup" aria-labelledby="heading">
+ <div class="eyebrow"><span></span> АРКАДНАЯ РУЛЕТКА</div>
+ <h1 id="heading">Кого <br>отменяем<span>?</span></h1>
+ <p class="intro">Шарики решают. Кто первым пересечёт финиш, того мы понарошку отменяем.</p>
+ <div class="entry">
+  <div class="inputlabel"><label for="names">Участники</label><span id="count">5 / 24</span></div>
+  <textarea id="names" rows="5" spellcheck="false" autocomplete="off" placeholder="По одному имени на строку" aria-describedby="hint error" maxlength="850">Понедельник
+Будильник
+Дедлайн
+Бывший
+Голосовые</textarea>
+  <div class="hint" id="hint">От 2 до 24. Через запятую или с новой строки.</div><div class="error" id="error" role="alert"></div>
+  <button type="button" class="launch" id="launch"><span>Запустить хаос</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+ </div>
+ <p class="footnote"><b>Местные правила:</b> никого всерьёз не отменяем. На физику не жалуемся.</p>
+</section>
+<section class="arena" id="arena" aria-label="Арена с гонкой шариков">
+ <div class="arena-head"><div class="labelgroup"><span class="dot" id="pip"></span><strong id="stage">ТРАССА ГОТОВА</strong></div><div class="clock" id="clock">00.0 <span>СЕК</span></div></div>
+ <div class="view" id="view"><canvas id="canvas" aria-label="Трасса шариков"></canvas>
+ <div class="result" id="result" hidden><div class="ticket"><div class="tear">ВЫПИСКА ИЗ ПРОТОКОЛА</div><div class="stamp">ОТМЕНЁН!</div><h2 id="winner"></h2><p id="verdict"></p><div class="tickets"><button id="again" type="button">Ещё заезд ↗</button><button id="edit" type="button">Изменить список</button></div></div></div>
+ <span class="tracktag" id="tracktag" aria-hidden="true">01 / СТАРТ</span></div>
+ <div class="arena-foot"><span class="legend"><i></i> Бамперы</span><span class="legend"><i></i> Вертушки</span><span class="legend"><i></i> Порталы</span><button type="button" id="reset" hidden>Сбросить</button></div>
+ <div class="sr" id="announce" aria-live="polite"></div>
+</section>
+</main>
+</body></html>
